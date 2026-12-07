@@ -3,16 +3,17 @@
 A page an operations lead can open first and, in a couple of minutes, know **which service needs attention and why**.
 30 days of usage for 8 services (`data/service-usage.json`).
 
-## Run it
+## Run it: one command
 
 ```bash
-npm install      # once: TypeScript + esbuild (dev tools only)
-npm start        # builds the UI, serves http://localhost:3000   (PORT=4000 npm start to change)
-npm test         # 17 tests
-npm run typecheck
+npm start
 ```
 
-Node 22.18+ (tested on 26). The server and tests are TypeScript that Node runs directly, so there is no server build step. Only the browser code is bundled (esbuild, about 16 kB, no framework).
+Then open http://localhost:3000 (`PORT=4000 npm start` to change the port). No `npm install` needed. Requires Node 22.18+ (tested on 26).
+
+Tests: `npm test` (17 tests). Everything is TypeScript with no build step: Node runs the server and tests directly, and the server strips the types from `client/*.ts` when the browser asks for it (no bundler, no framework, no generated JS in the repo).
+
+Only for type-checking: `npm install` once, then `npm run typecheck`.
 
 ## What you see
 
@@ -50,8 +51,8 @@ src/types.ts       types shared by server and browser
 src/clean.ts       validation + normalisation, returns {records, issues}
 src/analytics.ts   pure summarize(records, {from,to,service})
 src/server.ts      node:http, /api/meta, /api/summary, static files
-client/            browser TypeScript (format, charts, main), bundled to public/app.js
-public/            index.html + style.css (app.js is a build output, git-ignored)
+client/            browser TypeScript (format, charts, main), served as modules
+public/            index.html + style.css
 test/              node:test, includes tests against the real file
 ```
 
