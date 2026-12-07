@@ -1,0 +1,22 @@
+{
+  "name": "service-ops-dashboard",
+  "version": "2.0.0",
+  "description": "Morning dashboard for 30 days of service usage data",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "esbuild client/main.ts --bundle --outfile=public/app.js --target=es2022 --minify",
+    "start": "npm run build && node src/server.ts",
+    "dev": "esbuild client/main.ts --bundle --outfile=public/app.js --target=es2022 --sourcemap --watch=forever & node --watch src/server.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p test/tsconfig.json && tsc -p client/tsconfig.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
