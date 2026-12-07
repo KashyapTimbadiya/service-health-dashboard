@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Service health — morning check</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b5fd9'/%3E%3Cpath d='M5 17h5l3-8 6 14 3-6h5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="22" height="22"><path d="M4 17h6l3-9 6 15 3-6h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div>
+      <h1>Service health</h1>
+      <p id="sub" class="muted">Loading…</p>
+    </div>
+  </div>
+  <button type="button" id="theme" class="icon-btn" aria-label="Toggle colour theme" title="Toggle colour theme"></button>
+</header>
+
+<div class="toolbar" role="search">
+  <div class="seg" id="presets" role="group" aria-label="Date range presets">
+    <button type="button" data-days="7">7d</button>
+    <button type="button" data-days="14">14d</button>
+    <button type="button" data-days="30">30d</button>
+    <button type="button" data-days="0">All</button>
+  </div>
+  <label class="field">From <input type="date" id="from"></label>
+  <label class="field">To <input type="date" id="to"></label>
+  <label class="field">Service
+    <select id="service"><option value="">All services</option></select>
+  </label>
+  <button type="button" id="reset" class="ghost">Reset</button>
+</div>
+
+<main id="main">
+  <div id="error" class="banner error" role="alert" hidden></div>
+
+  <section id="kpis" class="kpis" aria-label="Key numbers"></section>
+
+  <section aria-labelledby="att-h">
+    <div class="section-head"><h2 id="att-h">Needs attention</h2></div>
+    <ul id="attention" class="attention"></ul>
+  </section>
+
+  <section aria-labelledby="svc-h">
+    <div class="section-head">
+      <h2 id="svc-h">Services</h2>
+      <div class="tools">
+        <div class="seg" id="status-filter" role="group" aria-label="Filter by status">
+          <button type="button" data-status="" aria-pressed="true">All</button>
+          <button type="button" data-status="critical" aria-pressed="false">Critical</button>
+          <button type="button" data-status="warning" aria-pressed="false">Warning</button>
+          <button type="button" data-status="ok" aria-pressed="false">OK</button>
+        </div>
+        <input type="search" id="search" placeholder="Search services…" aria-label="Search services">
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="table">
+        <thead><tr>
+          <th scope="col"><button class="sort" data-key="service">Service</button></th>
+          <th scope="col" class="num"><button class="sort" data-key="errorRate">Error rate</button></th>
+          <th scope="col" class="num"><button class="sort" data-key="errorDelta">vs prior</button></th>
+          <th scope="col" class="num"><button class="sort" data-key="p95" title="Median of daily p95 latency">p95</button></th>
+          <th scope="col" class="num"><button class="sort" data-key="p95Delta">vs prior</button></th>
+          <th scope="col" class="num"><button class="sort" data-key="cost">Cost</button></th>
+          <th scope="col">Daily error rate</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small hint">Click a service for daily detail. Sorted worst-first by default.</p>
+  </section>
+
+  <details id="quality" class="quality">
+    <summary id="q-sum"></summary>
+    <p class="muted small">Nothing is dropped silently. These are the fixes applied to the raw file before any number above was computed.</p>
+    <ul id="q-list"></ul>
+  </details>
+</main>
+
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog" tabindex="-1">
+  <div class="drawer-head">
+    <div>
+      <h2 id="drawer-title"></h2>
+      <p id="drawer-sub" class="muted small"></p>
+    </div>
+    <button type="button" id="drawer-close" class="icon-btn" aria-label="Close detail">✕</button>
+  </div>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="/app.js"></script>
+</body>
+</html>
